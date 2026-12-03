@@ -50,15 +50,21 @@ def logout_user(request):
 
 def newpage(request):
     if request.method == 'POST':
-        name=request.POST['name']
-        phonenumber=request.POST['phonenumber']
-        address=request.POST['address']
-        profilephoto=request.FILES['profilephoto']
-        s=Contact.objects.create(name=name,phonenumber=phonenumber,address=address,image=profilephoto)
-        s.save()
+        name = request.POST.get('name')
+        phonenumber = request.POST.get('phonenumber')
+        address = request.POST.get('address')
+        profilephoto = request.FILES.get('profilephoto')
+
+        Contact.objects.create(
+            name=name,
+            phonenumber=phonenumber,
+            address=address,
+            image=profilephoto
+        )
+
         return redirect('viewdata')
-    return  render (request,"newfile1.html")
-   
+
+    return render(request, 'newfile1.html')
 
 
 def viewdata(request):
