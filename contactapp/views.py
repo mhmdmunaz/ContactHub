@@ -19,20 +19,28 @@ def interface(request):
     return render(request,'interface.html')
 
 def login_user(request):
-    if request.session:
-        return redirect("interface")
-    if request.method == 'POST':
-        username=request.POST.get('username')
-        password=request.POST.get('password')
-        user=Register.objects.get(username=username,password=password)
+    if request.session.get('username'):
+        return redirect('interface')
 
-        if user is not None:
-            request.session['username']=username
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        try:
+            user = Register.objects.get(
+                username=username,
+                password=password
+            )
+
+            request.session['username'] = user.username
             return redirect('interface')
-        else:
-            print("invalid username or password")
-            return redirect ("login_user")
-    return render(request,"login_user.html")
+
+        except Register.DoesNotExist:
+            return render(request, 'login_user.html', {
+                'error': 'Invalid username or password'
+            })
+
+    return render(request, 'login_user.html')
 
 
 def logout_user(request):
