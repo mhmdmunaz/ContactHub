@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ContactHub | Edit Contact</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55, #4776a8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .edit-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 35px;
+            text-align: center;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        h1 span {
+            color: #55d6ff;
+        }
+
+        .subtitle {
+            color: #d5e3f5;
+            font-size: 14px;
+            margin: 12px 0 30px;
+        }
+
+        .form-control {
+            padding: 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #55d6ff;
+            box-shadow: 0 0 10px rgba(85, 214, 255, 0.5);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 100px;
+        }
+
+        .image-preview {
+            margin: 15px 0;
+        }
+
+        .image-preview img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #55d6ff;
+        }
+
+        .no-image {
+            color: #d5e3f5;
+            margin: 15px 0;
+        }
+
+        .file-label {
+            display: block;
+            color: #d5e3f5;
+            text-align: left;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 30px;
+            background: #55d6ff;
+            color: #142536;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: white;
+            color: #142536;
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            color: #b8c9dc;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 480px) {
+            .edit-card {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% for a in m %}
+
+    <div class="edit-card">
+
+        <div class="logo">📇</div>
+
+        <h1>Contact<span>Hub</span></h1>
+
+        <p class="subtitle">
+            Update your contact information
+        </p>
+
+        <form action="{% url 'editdata' a.id %}" method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    placeholder="Enter Name"
+                    name="name"
+                    value="{{ a.name }}"
+                    class="form-control"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    placeholder="Enter Phone Number"
+                    name="phonenumber"
+                    value="{{ a.phonenumber }}"
+                    class="form-control"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <textarea
+                    name="address"
+                    placeholder="Enter Address"
+                    class="form-control"
+                    required>{{ a.address }}</textarea>
+            </div>
+
+            {% if a.image %}
+
+            <div class="image-preview">
+                <p class="file-label">Current Profile Image</p>
+                <img src="{{ a.image.url }}" alt="Contact Image">
+            </div>
+
+            <div class="mb-4">
+                <label class="file-label">Choose New Image</label>
+                <input type="file" name="image" class="form-control" accept="image/*">
+            </div>
+
+            {% else %}
+
+            <p class="no-image">No image available</p>
+
+            <div class="mb-4">
+                <label class="file-label">Upload Contact Image</label>
+                <input type="file" name="image" class="form-control" accept="image/*">
+            </div>
+
+            {% endif %}
+
+            <input type="submit" value="Update Contact" class="submit-btn">
+
+        </form>
+
+        <p class="footer-text">
+            © 2026 ContactHub. All rights reserved.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</body>
+</html>
