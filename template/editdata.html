@@ -140,9 +140,8 @@
     </style>
 </head>
 
-<body>
 
-    {% for a in m %}
+<body>
 
     <div class="edit-card">
 
@@ -154,7 +153,9 @@
             Update your contact information
         </p>
 
-        <form action="{% url 'editdata' a.id %}" method="post" enctype="multipart/form-data">
+        <form action="{% url 'editdata' m.id %}"
+              method="POST"
+              enctype="multipart/form-data">
 
             {% csrf_token %}
 
@@ -163,7 +164,7 @@
                     type="text"
                     placeholder="Enter Name"
                     name="name"
-                    value="{{ a.name }}"
+                    value="{{ m.name }}"
                     class="form-control"
                     required>
             </div>
@@ -173,7 +174,7 @@
                     type="text"
                     placeholder="Enter Phone Number"
                     name="phonenumber"
-                    value="{{ a.phonenumber }}"
+                    value="{{ m.phonenumber }}"
                     class="form-control"
                     required>
             </div>
@@ -183,33 +184,37 @@
                     name="address"
                     placeholder="Enter Address"
                     class="form-control"
-                    required>{{ a.address }}</textarea>
+                    required>{{ m.address }}</textarea>
             </div>
 
-            {% if a.image %}
+            {% if m.image %}
 
-            <div class="image-preview">
-                <p class="file-label">Current Profile Image</p>
-                <img src="{{ a.image.url }}" alt="Contact Image">
-            </div>
+                <div class="image-preview">
+                    <p class="file-label">Current Profile Image</p>
+                    <img src="{{ m.image.url }}" alt="Contact Image">
+                </div>
 
-            <div class="mb-4">
-                <label class="file-label">Choose New Image</label>
-                <input type="file" name="image" class="form-control" accept="image/*">
-            </div>
+                <div class="mb-4">
+                    <label class="file-label">Choose New Image</label>
+                    <input type="file" name="image"
+                           class="form-control" accept="image/*">
+                </div>
 
             {% else %}
 
-            <p class="no-image">No image available</p>
+                <p class="no-image">No image available</p>
 
-            <div class="mb-4">
-                <label class="file-label">Upload Contact Image</label>
-                <input type="file" name="image" class="form-control" accept="image/*">
-            </div>
+                <div class="mb-4">
+                    <label class="file-label">Upload Contact Image</label>
+                    <input type="file" name="image"
+                           class="form-control" accept="image/*">
+                </div>
 
             {% endif %}
 
-            <input type="submit" value="Update Contact" class="submit-btn">
+            <input type="submit"
+                   value="Update Contact"
+                   class="submit-btn">
 
         </form>
 
@@ -218,8 +223,6 @@
         </p>
 
     </div>
-
-    {% endfor %}
 
 </body>
 </html>

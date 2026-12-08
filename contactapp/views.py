@@ -68,24 +68,27 @@ def newpage(request):
 
 
 def viewdata(request):
-    v=Contact.objects.all()
-    return render(request,"view_data.html",{'s':v})
+    v = Contact.objects.all()
+    return render(request, 'view_data.html', {'s': v})
 
-def deletedata(request,id):
+
+def deletedata(request, id):
     Contact.objects.filter(id=id).delete()
     return redirect('viewdata')
 
+def editdata(request, id):
+    R = get_object_or_404(Contact, id=id)
 
-def editdata(request,id):
-    R=get_object_or_404(Contact,id=id)
     if request.method == 'POST':
-        R.name=request.POST['name']
-        R.phonenumber=request.POST['phonenumber']
-        R.address=request.POST['address']
-        if 'image' in request.FILES:
-          R.image=request.FILES['image']
-        R.save()
-        return redirect("viewdata")
+        R.name = request.POST.get('name')
+        R.phonenumber = request.POST.get('phonenumber')
+        R.address = request.POST.get('address')
 
-    b=Contact.objects.filter(id=id)
-    return render(request,"editdata.html",{'m':b})
+        if request.FILES.get('image'):
+            R.image = request.FILES['image']
+
+        R.save()
+
+        return redirect('viewdata')
+
+    return render(request, 'editdata.html', {'m': R})
